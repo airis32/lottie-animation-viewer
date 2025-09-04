@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottie Animation Viewer</title>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Lottie Animation Viewer</h1>
+        
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag & drop your Lottie files here</p>
+                    <p class="file-types">Supports .lottie and .json files</p>
+                    <button class="upload-button" onclick="document.getElementById('fileInput').click()">
+                        Choose Files
+                    </button>
+                </div>
+                <input type="file" id="fileInput" accept=".lottie,.json" multiple style="display: none;">
+            </div>
+        </div>
+
+        <div class="viewer-section" id="viewerSection" style="display: none;">
+            <div class="animation-container">
+                <lottie-player
+                    id="lottiePlayer"
+                    mode="normal"
+                    style="width: 400px; height: 400px; margin: 0 auto;"
+                    controls
+                    loop
+                    autoplay>
+                </lottie-player>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label for="speedControl">Speed:</label>
+                    <input type="range" id="speedControl" min="0.1" max="3" value="1" step="0.1">
+                    <span id="speedValue">1x</span>
+                </div>
+                
+                <div class="control-buttons">
+                    <button id="playBtn">▶️ Play</button>
+                    <button id="pauseBtn">⏸️ Pause</button>
+                    <button id="stopBtn">⏹️ Stop</button>
+                    <button id="loopBtn">🔄 Loop: ON</button>
+                </div>
+            </div>
+            
+            <div class="file-info" id="fileInfo">
+                <h3>File Information</h3>
+                <div id="fileDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
